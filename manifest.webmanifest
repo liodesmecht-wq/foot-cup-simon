@@ -1,0 +1,20 @@
+{
+  "name": "Foot Cup de Simon",
+  "short_name": "Foot Cup",
+  "description": "Le jeu de foot de Simon : 11 contre 11 en 3D, mode carrière, coupes et coupe du monde.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#0E1A3A",
+  "theme_color": "#0E1A3A",
+  "categories": ["games", "sports", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
