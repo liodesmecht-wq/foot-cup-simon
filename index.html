@@ -13,10 +13,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Foot Cup de Simon</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<link rel="preload" href="vendor/fonts/LilitaOne-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="vendor/fonts/Nunito-800.woff" as="font" type="font/woff" crossorigin>
 <style>
+/* Polices embarquées dans l'application : rien n'est chargé depuis internet */
+@font-face{font-family:'Lilita One';src:url('vendor/fonts/LilitaOne-Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Nunito';src:url('vendor/fonts/Nunito-600.woff') format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:'Nunito';src:url('vendor/fonts/Nunito-800.woff') format('woff');font-weight:800;font-display:swap}
 /* Layout: plein écran 3D, HUD en surimpression (score en haut, mini-carte à droite, joystick à gauche, boutons à droite) */
+[hidden]{display:none!important}
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
 body{overscroll-behavior:none;touch-action:manipulation}
 .install{display:none}
@@ -323,7 +329,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);

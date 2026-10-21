@@ -18,10 +18,12 @@ Le jeu tient dans `index.html`. Les autres fichiers en font une application inst
 | Fichier | Rôle |
 | --- | --- |
 | `manifest.webmanifest` | Nom, icônes, couleurs, plein écran en mode portrait |
-| `sw.js` | Service worker : met le jeu en cache pour jouer hors ligne |
+| `sw.js` | Service worker : met tout le jeu en cache à l'installation |
 | `icons/` | Icônes de l'application (Android, iPhone, navigateur) |
+| `vendor/three.min.js` | Bibliothèque 3D three.js r128 (licence MIT, `vendor/three-LICENSE.txt`) |
+| `vendor/fonts/` | Polices Lilita One et Nunito (licence SIL OFL, fichiers `*-OFL.txt`) |
 
-La bibliothèque 3D (three.js r128) et les polices viennent d'un CDN au premier lancement, puis restent en cache.
+**Tout reste sur l'appareil.** Le jeu ne charge rien depuis internet : la bibliothèque 3D et les polices sont dans le dépôt. Après la première ouverture, le jeu fonctionne entièrement hors ligne (mode avion compris).
 
 ## Mettre le jeu en ligne avec GitHub Pages
 
@@ -29,7 +31,7 @@ La bibliothèque 3D (three.js r128) et les polices viennent d'un CDN au premier 
 2. **Source** : *Deploy from a branch*, branche `main`, dossier `/ (root)`.
 3. Après une minute, le jeu est disponible à l'adresse `https://<compte>.github.io/<dépôt>/`.
 
-GitHub Pages sur un dépôt **privé** demande un abonnement GitHub payant (Pro). Sinon, le dépôt doit être public.
+GitHub Pages sur un dépôt **privé** demande un abonnement GitHub payant (Pro). Ce dépôt est public, donc c'est gratuit.
 
 ## Installer sur le téléphone
 
