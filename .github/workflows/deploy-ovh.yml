@@ -68,6 +68,11 @@ jobs:
           AuthName "Foot Cup de Simon"
           AuthUserFile "$abs/.htpasswd"
           Require valid-user
+          # Icônes accessibles sans mot de passe : l'iPhone les télécharge sans identifiants
+          # quand on ajoute le jeu à l'écran d'accueil (sinon il prend une capture de la page)
+          <FilesMatch "^(apple-touch-icon.*|icon-(192|512)\.png|maskable-512\.png|favicon-32\.png)$">
+            Require all granted
+          </FilesMatch>
           <Files ".ht*">
             Require all denied
           </Files>
