@@ -42,7 +42,7 @@ Settings → Secrets and variables → Actions :
 - `FTP_SERVER` : ex. `ftp.cluster0XX.hosting.ovh.net`
 - `FTP_USERNAME` : identifiant FTP OVH
 - `FTP_PASSWORD` : mot de passe FTP
-- `FTP_DIR` : dossier cible, ex. `www/jeux/foot-cup/`
+- `FTP_DIR` : dossier cible, `www/jeux/foot-cup/` (adresse : https://www.celineetlionel.be/jeux/foot-cup/)
 
 Après avoir ajouté les secrets : onglet Actions → « Déploiement OVH » → « Run workflow ».
 Le fichier `.htaccess` force le HTTPS (indispensable pour l'installation et le hors ligne) et évite

@@ -1604,7 +1604,7 @@ $('cHome').addEventListener('click',()=>show('startScreen'));
 
 // ---------- Sauvegarde : code à copier, import, déménagement vers une nouvelle adresse ----------
 // Adresse définitive du jeu (OVH). Vide = pas de bandeau de déménagement.
-const NEW_HOME='';
+const NEW_HOME='https://www.celineetlionel.be/jeux/foot-cup/';
 function exportCode(){const j=JSON.stringify(save);return 'FC1-'+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function parseCode(code){
   code=String(code||'').trim().replace(/^#?save=/,'');if(!code.startsWith('FC1-'))return null;
