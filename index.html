@@ -26,6 +26,12 @@
 html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
 body{overscroll-behavior:none;touch-action:manipulation}
 .install{display:none}
+.movebox{display:flex;flex-direction:column;gap:8px;background:var(--night);border:3px solid var(--gold);border-radius:20px;padding:14px;text-align:center}
+.movebox[hidden]{display:none}
+.movebox strong{font-family:var(--display);font-weight:400;font-size:24px;color:var(--gold)}
+.movebox span{font-size:13px;color:var(--muted)}
+.codebox{width:100%;box-sizing:border-box;min-height:88px;border-radius:14px;border:2px solid transparent;background:var(--night);color:var(--ink);padding:10px;font:12px/1.35 ui-monospace,Menlo,monospace;word-break:break-all;resize:none;-webkit-user-select:text;user-select:text}
+.codebox:focus{outline:none;border-color:var(--gold)}
 .install.show{display:flex}
 :root{
   --night:#0E1A3A; --panel:#1C2C5C; --panel-2:#2B3B70; --ink:#FFFFFF; --muted:#B9C4E6;
@@ -192,7 +198,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 <div class="overlay" id="startScreen">
   <div class="card">
-    <div class="eyebrow">ÉTAPE 4 · MODE CARRIÈRE</div>
+    <div class="movebox" id="moveBox" hidden>
+      <strong>Le jeu déménage !</strong>
+      <span>Emporte ta progression vers la nouvelle adresse du jeu : un seul bouton.</span>
+      <button class="play gold" id="moveBtn" type="button">EMPORTER MA PROGRESSION</button>
+    </div>
+    <div class="eyebrow">MODE CARRIÈRE</div>
     <h1>FOOT CUP<em>de Simon</em></h1>
     <div class="wallet">Tes points<b id="walletStart">0</b></div>
     <div class="how">
@@ -208,6 +219,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
       <button class="sec" id="meBtn" type="button">MON JOUEUR</button>
       <button class="sec" id="shopBtn1" type="button">BOUTIQUE</button>
     </div>
+    <button class="sec" id="saveBtn" type="button">SAUVEGARDE</button>
     <div class="keys">Sur ordinateur : flèches, Espace = tir/tacle, P = passe, Maj = sprint.</div>
   </div>
 </div>
@@ -1589,6 +1601,51 @@ $('shopBack').addEventListener('click',()=>show(shopReturn));
 $('cPlay').addEventListener('click',startCareerMatch);
 $('cTable').addEventListener('click',showTable);
 $('cHome').addEventListener('click',()=>show('startScreen'));
+
+// ---------- Sauvegarde : code à copier, import, déménagement vers une nouvelle adresse ----------
+// Adresse définitive du jeu (OVH). Vide = pas de bandeau de déménagement.
+const NEW_HOME='';
+function exportCode(){const j=JSON.stringify(save);return 'FC1-'+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function parseCode(code){
+  code=String(code||'').trim().replace(/^#?save=/,'');if(!code.startsWith('FC1-'))return null;
+  try{let b=code.slice(4).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+    const o=JSON.parse(decodeURIComponent(escape(atob(b))));return (o&&typeof o.coins==='number')?o:null;}catch(e){return null;}
+}
+const hasProgress=s=>!!(s&&(s.coins>0||s.car||s.best>0||(s.stadLv&&Object.values(s.stadLv).some(v=>v>0))||(s.up&&Object.values(s.up).some(v=>v>0))));
+function summary(s){const c=s.car;return `${s.player&&s.player.name||'SIMON'} · ${s.coins} points`+(c?` · carrière saison ${c.season}, note ${Math.round(c.rating)}`:'');}
+function applySave(o){
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(o));}catch(e){}
+  info('SAUVEGARDE','Progression récupérée !',`<p>${summary(o)}</p>`,[{label:'C\'EST PARTI',fn:()=>location.replace(location.pathname)}]);
+}
+function offerImport(o){
+  if(!hasProgress(save)){applySave(o);return;}
+  info('SAUVEGARDE','Remplacer la partie ?',`<div class="lines"><span class="good">À récupérer : ${summary(o)}</span><span class="bad">Sur cet appareil : ${summary(save)}</span></div><p>La partie de cet appareil sera remplacée.</p>`,
+    [{label:'RÉCUPÉRER',fn:()=>applySave(o)},{label:'GARDER CELLE-CI',cls:'sec',fn:()=>show('startScreen')}]);
+}
+function openSave(){
+  const code=exportCode();
+  info('SAUVEGARDE','Ta progression',`<p>${summary(save)}</p>
+    <p style="text-align:left">Ce code contient toute ta partie. Copie-le pour la retrouver sur un autre appareil ou dans l'application installée.</p>
+    <textarea class="codebox" id="codeOut" readonly aria-label="Code de sauvegarde">${code}</textarea>
+    <button class="play" id="copyBtn" type="button">COPIER LE CODE</button>
+    <p style="text-align:left">Tu as un code ? Colle-le ici :</p>
+    <textarea class="codebox" id="codeIn" aria-label="Coller un code de sauvegarde" placeholder="FC1-…"></textarea>
+    <button class="sec" id="importBtn" type="button">RÉCUPÉRER CETTE PARTIE</button><p id="codeMsg" style="color:var(--red)"></p>`,
+    [{label:'RETOUR',cls:'sec',fn:()=>show('startScreen')}]);
+  $('copyBtn').onclick=async()=>{const t=$('codeOut');try{await navigator.clipboard.writeText(t.value);$('copyBtn').textContent='CODE COPIÉ !';}catch(e){t.focus();t.select();$('copyBtn').textContent='SÉLECTIONNÉ : COPIE-LE';}};
+  $('importBtn').onclick=()=>{const o=parseCode($('codeIn').value);if(!o){$('codeMsg').textContent='Ce code n\'est pas valide. Vérifie qu\'il est complet.';return;}offerImport(o);};
+}
+$('saveBtn').addEventListener('click',openSave);
+// Bandeau sur l'ancienne adresse : un bouton emporte la partie vers NEW_HOME
+if(NEW_HOME&&location.hostname.endsWith('github.io')&&hasProgress(save)){
+  $('moveBox').hidden=false;
+  $('moveBtn').addEventListener('click',()=>{location.href=NEW_HOME+'#save='+exportCode();});
+}
+// Arrivée sur la nouvelle adresse avec une partie dans le lien
+if(location.hash.startsWith('#save=')){
+  const o=parseCode(location.hash);history.replaceState(null,'',location.pathname+location.search);
+  if(o)setTimeout(()=>offerImport(o),50);
+}
 
 applyKits({name0:save.player.team,shirt0:save.player.shirt,name1:'Comètes',shirt1:'#1B2A6B'});applyIdentity();
 buildStadium('madrid',lookLevel('madrid'));

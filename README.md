@@ -33,6 +33,27 @@ Le jeu tient dans `index.html`. Les autres fichiers en font une application inst
 
 GitHub Pages sur un dépôt **privé** demande un abonnement GitHub payant (Pro). Ce dépôt est public, donc c'est gratuit.
 
+## Déploiement sur OVH
+
+Chaque modification poussée sur `main` est envoyée automatiquement sur l'hébergement OVH
+(GitHub Action `Déploiement OVH`, la même que pour le jeu de Maël). Secrets à créer une fois dans
+Settings → Secrets and variables → Actions :
+
+- `FTP_SERVER` : ex. `ftp.cluster0XX.hosting.ovh.net`
+- `FTP_USERNAME` : identifiant FTP OVH
+- `FTP_PASSWORD` : mot de passe FTP
+- `FTP_DIR` : dossier cible, ex. `www/jeux/foot-cup/`
+
+Après avoir ajouté les secrets : onglet Actions → « Déploiement OVH » → « Run workflow ».
+Le fichier `.htaccess` force le HTTPS (indispensable pour l'installation et le hors ligne) et évite
+que les téléphones gardent une vieille version en cache.
+
+## Sauvegarde et déménagement
+
+- Bouton **SAUVEGARDE** sur l'accueil : affiche un code qui contient toute la partie, à copier, et un champ pour coller un code et récupérer une partie.
+- Quand `NEW_HOME` (dans `index.html`) contient l'adresse OVH, l'ancienne adresse GitHub affiche un bandeau
+  « Le jeu déménage » : un bouton ouvre la nouvelle adresse avec la partie dans le lien, et elle y est récupérée.
+
 ## Installer sur le téléphone
 
 - **Android (Chrome)** : ouvrir l'adresse, puis le bouton *INSTALLER LE JEU* sur l'écran d'accueil du jeu, ou le menu ⋮ → *Installer l'application*.

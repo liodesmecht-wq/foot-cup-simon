@@ -1,0 +1,27 @@
+# Foot Cup de Simon : réglages pour l'hébergement OVH (Apache)
+
+# HTTPS obligatoire : sans lui, ni installation ni mode hors ligne
+RewriteEngine On
+RewriteCond %{SERVER_PORT} 80
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Bons formats de fichiers
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType font/woff .woff
+  AddType text/javascript .js
+</IfModule>
+
+# La page, le service worker et le manifeste sont toujours revérifiés :
+# les téléphones voient ainsi chaque nouvelle version du jeu
+<IfModule mod_headers.c>
+  <FilesMatch "(^index\.html|sw\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(png|woff|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "sw\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
