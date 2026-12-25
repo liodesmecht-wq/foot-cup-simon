@@ -3,7 +3,7 @@
 // il fonctionne ensuite entièrement hors ligne, rien n'est chargé depuis internet.
 // Pour publier une nouvelle version du jeu, augmenter VERSION : les appareils récupèrent
 // la mise à jour au lancement suivant (quand ils ont du réseau).
-const VERSION = 'foot-cup-v4';
+const VERSION = 'foot-cup-v5';
 const FILES = [
   './',
   'index.html',
