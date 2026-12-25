@@ -45,6 +45,14 @@ Settings → Secrets and variables → Actions :
 - `FTP_DIR` : dossier cible, `www/jeux/foot-cup/` (adresse : https://www.celineetlionel.be/jeux/foot-cup/)
 
 Après avoir ajouté les secrets : onglet Actions → « Déploiement OVH » → « Run workflow ».
+
+### Protection par mot de passe
+
+Avec les secrets `APP_USER` et `APP_PASSWORD`, le déploiement ajoute une protection Apache (comme pour la
+Coupe de la Conjugaison) : un fichier `.htpasswd` chiffré et les règles d'accès dans le `.htaccess`.
+Le navigateur demande l'identifiant et le mot de passe à la première ouverture, puis s'en souvient.
+La dernière étape du déploiement vérifie que le site répond 401 sans mot de passe et 200 avec.
+`robots.txt` demande aux moteurs de recherche de ne pas référencer le jeu.
 Le fichier `.htaccess` force le HTTPS (indispensable pour l'installation et le hors ligne) et évite
 que les téléphones gardent une vieille version en cache.
 
